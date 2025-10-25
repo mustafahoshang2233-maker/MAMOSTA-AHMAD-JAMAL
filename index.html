@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Jamal - Mathematics Teacher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #1e3c72, #2a5298, #1c3f6e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Matematik sembolleri arkaplan */
+        .math-symbols {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            font-size: 2rem;
+            color: white;
+            pointer-events: none;
+        }
+
+        .math-symbol {
+            position: absolute;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 3;
+            border: 3px solid #2a5298;
+        }
+
+        .watermark {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2a5298;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        .profile-section {
+            margin: 20px 0;
+        }
+
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid #2a5298;
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.4);
+            overflow: hidden;
+            background: linear-gradient(45deg, #2a5298, #1e3c72);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .subject {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2a5298;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #2a5298, #1e3c72);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            border: 2px solid #2a5298;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .snapchat { background: linear-gradient(45deg, #FFFC00, #FFF000); color: #000; }
+        .facebook { background: linear-gradient(45deg, #1877f2, #3b5998); }
+        .telegram { background: linear-gradient(45deg, #0088cc, #00aced); }
+        .telegram-profile { background: linear-gradient(45deg, #229ed9, #0088cc); }
+        .instagram { background: linear-gradient(45deg, #E4405F, #405DE6); }
+        .tiktok { background: linear-gradient(45deg, #000000, #fe2c55); }
+        .youtube { background: linear-gradient(45deg, #ff0000, #cc0000); }
+
+        .link-label {
+            font-size: 0.6rem;
+            margin-top: 4px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .phone-number {
+            font-size: 0.55rem;
+            color: #2a5298;
+            margin-top: 1px;
+            font-weight: bold;
+        }
+
+        .social-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #2a5298;
+            color: #2a5298;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Matematik ikonları */
+        .math-icon {
+            font-size: 1.5rem;
+            margin: 0 8px;
+            color: #2a5298;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 15px;
+                max-width: 400px;
+            }
+            .watermark {
+                font-size: 1.8rem;
+            }
+            .profile-image {
+                width: 130px;
+                height: 130px;
+            }
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matematik sembolleri arkaplan -->
+    <div class="math-symbols" id="mathSymbols"></div>
+    
+    <div class="container">
+        <div class="watermark">AHMAD JAMAL</div>
+        
+        <div class="profile-section">
+            <div class="profile-image">
+                <img src="https://i.ibb.co/C34tCR2W/profile.jpg" alt="Ahmad Jamal">
+            </div>
+        </div>
+        
+        <div class="subject">
+            <i class="fas fa-calculator math-icon"></i>
+            MATHEMATICS TEACHER
+            <i class="fas fa-infinity math-icon"></i>
+        </div>
+        
+        <div class="social-links">
+            <!-- INSTAGRAM - DÜZELTİLDİ -->
+            <div class="social-item">
+                <a href="https://www.instagram.com/ahmed_mathematic/" target="_blank" class="social-link instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <div class="link-label">Instagram</div>
+            </div>
+            
+            <!-- YOUTUBE -->
+            <div class="social-item">
+                <a href="YOUTUBE_LINKI_BURAYA" target="_blank" class="social-link youtube">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <div class="link-label">YouTube</div>
+            </div>
+            
+            <!-- TELEGRAM GROUP -->
+            <div class="social-item">
+                <a href="https://t.me/ahmedjamalismail" target="_blank" class="social-link telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <div class="link-label">Group</div>
+            </div>
+            
+            <!-- TELEGRAM PROFILE -->
+            <div class="social-item">
+                <a href="https://t.me/+9647507599580" target="_blank" class="social-link telegram-profile">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+                <div class="link-label">Profile</div>
+                <div class="phone-number">+964 750 759 9580</div>
+            </div>
+            
+            <!-- SNAPCHAT -->
+            <div class="social-item">
+                <a href="https://www.snapchat.com/add/ahmad-jamal99?src=QR_CODE" target="_blank" class="social-link snapchat">
+                    <i class="fab fa-snapchat-ghost"></i>
+                </a>
+                <div class="link-label">Snapchat</div>
+            </div>
+            
+            <!-- TIKTOK -->
+            <div class="social-item">
+                <a href="https://www.tiktok.com/@mathwithahmed?_t=8fUcHpt3DN7" target="_blank" class="social-link tiktok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <div class="link-label">TikTok</div>
+            </div>
+            
+            <!-- FACEBOOK -->
+            <div class="social-item">
+                <a href="https://www.facebook.com/ahmad.jamal.993246" target="_blank" class="social-link facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <div class="link-label">Facebook</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            📚 Mathematics & Science 📐
+        </div>
+    </div>
+
+    <script>
+        // Matematik sembolleri oluştur
+        const mathSymbols = ['∑', '∫', '∂', '√', '∞', 'π', 'Δ', '∇', '∏', '±', '≠', '≈', '≡', '≤', '≥', '∈', '∉', '⊂', '⊃', '∪', '∩'];
+        const symbolsContainer = document.getElementById('mathSymbols');
+        
+        for (let i = 0; i < 25; i++) {
+            const symbol = document.createElement('div');
+            symbol.className = 'math-symbol';
+            symbol.textContent = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
+            symbol.style.left = Math.random() * 100 + '%';
+            symbol.style.animationDelay = Math.random() * 20 + 's';
+            symbol.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            symbolsContainer.appendChild(symbol);
+        }
+    </script>
+</body>
+</html>
